@@ -12,5 +12,17 @@ public class HomeController {
     public String home() {
         return "index";
     }
-    
+
+    @GetMapping("/cotizacion")
+    public String cotizacion() {
+        return "cotizacion";
+    }
+
+    @GetMapping("/soporte")
+    public String soporte() {
+        return "soporte";
+    }
+
+
+
 }

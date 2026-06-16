@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cotización | CDS Seguros</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="quote-page">
+
+    <a href="/" class="back-link">← Volver al inicio</a>
+
+    <section class="quote-header">
+        <span>SOLICITA TU COTIZACIÓN</span>
+        <h1>Cuéntanos qué deseas proteger</h1>
+        <p>Te contactaremos en menos de 24 horas con una propuesta a tu medida.</p>
+    </section>
+
+    <form class="quote-form">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Nombre completo</label>
+                <input type="text">
+            </div>
+
+            <div class="form-group">
+                <label>Teléfono</label>
+                <input type="text">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email">
+        </div>
+
+        <div class="form-group">
+            <label>Tipo de seguro</label>
+            <select>
+                <option>Selecciona una opción</option>
+                <option>Seguro empresarial</option>
+                <option>Seguro de vida</option>
+                <option>Seguro de salud</option>
+                <option>Seguro de vehículo</option>
+                <option>Seguro de hogar</option>
+                <option>Siniestros y reclamos</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Mensaje (opcional)</label>
+            <textarea placeholder="Cuéntanos qué necesitas asegurar..."></textarea>
+        </div>
+
+        <button type="submit">Enviar solicitud</button>
+
+        <small>
+            Al enviar aceptas que un asesor de CDS te contacte para ofrecerte una cotización.
+        </small>
+
+    </form>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script src="/js/navbar.js"></script>
+</body>
+</html>

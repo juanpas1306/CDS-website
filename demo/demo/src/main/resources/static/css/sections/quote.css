@@ -1,0 +1,114 @@
+.quote-page {
+    background: #f4f8fc;
+    color: #071426;
+    min-height: 100vh;
+    padding: 40px 0 90px;
+}
+
+.back-link {
+    display: block;
+    width: 86%;
+    max-width: 1100px;
+    margin: 0 auto 34px;
+    color: #43536b;
+    text-decoration: none;
+    font-size: .9rem;
+}
+
+.quote-header {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 44px;
+}
+
+.quote-header span {
+    color: #082b7d;
+    font-weight: 800;
+    letter-spacing: .16em;
+    font-size: .82rem;
+}
+
+.quote-header h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -.055em;
+    margin: 16px 0;
+}
+
+.quote-header p {
+    color: #43536b;
+}
+
+.quote-form {
+    width: 86%;
+    max-width: 980px;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid #dbe5ef;
+    border-radius: 24px;
+    padding: 42px;
+    box-shadow: 0 24px 60px rgba(7,20,38,.08);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #cfdbe8;
+    border-radius: 14px;
+    padding: 16px;
+    font: inherit;
+    background: #f8fbfe;
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.quote-form button {
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 18px;
+    background: linear-gradient(135deg, #10c5df, #0b9fc0);
+    color: #01172e;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.quote-form small {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #607086;
+}
+
+@media (max-width: 700px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .quote-form {
+        width: 92%;
+        padding: 28px;
+    }
+}
