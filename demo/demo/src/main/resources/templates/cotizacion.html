@@ -17,30 +17,40 @@
         <span>SOLICITA TU COTIZACIÓN</span>
         <h1>Cuéntanos qué deseas proteger</h1>
         <p>Te contactaremos en menos de 24 horas con una propuesta a tu medida.</p>
+        <div th:if="${param.success}" class="success-message">
+    <div class="success-icon">✓</div>
+    <div>
+        <strong>Solicitud enviada correctamente</strong>
+        <p>
+            Hemos recibido tu información. Un asesor de CDS se pondrá
+            en contacto contigo lo antes posible.
+        </p>
+    </div>
+</div>
     </section>
 
-    <form class="quote-form">
+    <form class="quote-form" method="post" th:action="@{/cotizacion}"> 
 
         <div class="form-row">
             <div class="form-group">
                 <label>Nombre completo</label>
-                <input type="text">
+                <input type="text" name="nombre">
             </div>
 
             <div class="form-group">
                 <label>Teléfono</label>
-                <input type="text">
+                <input type="text" name="telefono">
             </div>
         </div>
 
         <div class="form-group">
             <label>Correo electrónico</label>
-            <input type="email">
+            <input type="email" name="correo">
         </div>
 
         <div class="form-group">
             <label>Tipo de seguro</label>
-            <select>
+            <select name="tipoSeguro">
                 <option>Selecciona una opción</option>
                 <option>Seguro empresarial</option>
                 <option>Seguro de vida</option>
@@ -53,7 +63,7 @@
 
         <div class="form-group">
             <label>Mensaje (opcional)</label>
-            <textarea placeholder="Cuéntanos qué necesitas asegurar..."></textarea>
+            <textarea placeholder="Cuéntanos qué necesitas asegurar..." name="mensaje"></textarea>
         </div>
 
         <button type="submit">Enviar solicitud</button>

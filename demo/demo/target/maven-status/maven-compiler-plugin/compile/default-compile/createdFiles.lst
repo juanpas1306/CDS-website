@@ -1,2 +1,6 @@
 com\cds\demo\controller\HomeController.class
+com\cds\demo\service\EmailService.class
 com\cds\demo\DemoApplication.class
+com\cds\demo\dtos\CotizacionDTO.class
+com\cds\demo\controller\CotizacionController.class
+com\cds\demo\controller\SoporteController.class
