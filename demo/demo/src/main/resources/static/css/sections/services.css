@@ -105,3 +105,11 @@
         aspect-ratio: 16 / 10;
     }
 }
+
+/* Sin JavaScript, todas las descripciones quedan visibles */
+@media (scripting: none) {
+    .service-panel {
+        grid-template-rows: 1fr;
+        visibility: visible;
+    }
+}

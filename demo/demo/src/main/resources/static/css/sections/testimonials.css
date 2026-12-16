@@ -4,8 +4,8 @@
 
 .testimonials-layout {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 48px 32px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 56px 48px;
     margin-top: 48px;
 }
 
@@ -33,10 +33,9 @@
 }
 
 .testimonial-lead {
-    grid-column: 1 / -1;
+    grid-column: span 2;
+    grid-row: span 2;
     gap: 24px;
-    padding-bottom: 48px;
-    border-bottom: 1px solid var(--line);
 }
 
 .testimonial-lead blockquote {
@@ -51,6 +50,10 @@
     .testimonials-layout {
         grid-template-columns: 1fr 1fr;
     }
+
+    .testimonial-lead {
+        grid-row: auto;
+    }
 }
 
 @media (max-width: 600px) {
@@ -60,6 +63,6 @@
     }
 
     .testimonial-lead {
-        padding-bottom: 36px;
+        grid-column: auto;
     }
 }
