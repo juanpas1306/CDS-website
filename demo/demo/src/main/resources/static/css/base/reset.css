@@ -9,6 +9,22 @@ html {
     scroll-padding-top: var(--header-height);
 }
 
+html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    accent-color: var(--blue);
+}
+
+::selection {
+    background: var(--aqua);
+    color: var(--navy-deep);
+}
+
+a,
+button {
+    touch-action: manipulation;
+}
+
 img,
 video {
     display: block;

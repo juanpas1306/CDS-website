@@ -28,9 +28,14 @@
     cursor: pointer;
 }
 
-.service-item button:hover,
 .service-item.active button {
     color: var(--blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .service-item button:hover {
+        color: var(--blue);
+    }
 }
 
 .service-item button::after {
@@ -42,7 +47,7 @@
     border: solid currentColor;
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
-    transition: transform .25s ease;
+    transition: transform .25s var(--ease-out);
 }
 
 .service-item.active button::after {
@@ -54,7 +59,7 @@
     display: grid;
     grid-template-rows: 0fr;
     visibility: hidden;
-    transition: grid-template-rows .3s ease, visibility .3s;
+    transition: grid-template-rows .25s var(--ease-out), visibility .25s;
 }
 
 .service-item.active .service-panel {
@@ -79,7 +84,8 @@
 
 .services-image {
     position: relative;
-    min-height: 540px;
+    align-self: start;
+    height: 580px;
     overflow: hidden;
     border-radius: 6px;
     background: var(--mist);
@@ -91,6 +97,15 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    opacity: 0;
+    transition: opacity 0s .3s;
+}
+
+/* La foto nueva entra encima; la anterior espera debajo para que no se vea el fondo */
+.services-image img.active {
+    z-index: 1;
+    opacity: 1;
+    transition: opacity .3s ease;
 }
 
 @media (max-width: 860px) {
@@ -101,7 +116,7 @@
 
     .services-image {
         order: -1;
-        min-height: 0;
+        height: auto;
         aspect-ratio: 16 / 10;
     }
 }

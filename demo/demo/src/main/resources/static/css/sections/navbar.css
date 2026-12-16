@@ -31,7 +31,7 @@
     text-decoration: none;
 }
 
-.nav-menu a:not(.btn):hover {
+.nav-menu a:not(.btn):is(:hover, [aria-current]) {
     text-decoration: underline;
     text-decoration-color: var(--aqua);
     text-decoration-thickness: 2px;
@@ -44,6 +44,8 @@
 
 .nav-toggle {
     display: none;
+    min-width: 88px;
+    min-height: 44px;
     padding: 10px 16px;
     border: 1px solid rgba(255, 255, 255, .45);
     border-radius: 6px;
@@ -59,7 +61,10 @@
     }
 
     .nav-menu {
-        display: none;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity .15s ease, transform .15s var(--ease-out), visibility .15s;
         position: absolute;
         inset: 100% 0 auto;
         flex-direction: column;
@@ -71,7 +76,10 @@
     }
 
     .nav-menu.open {
-        display: flex;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition-duration: .2s;
     }
 
     .nav-menu a:not(.btn) {

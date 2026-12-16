@@ -21,3 +21,8 @@ document.addEventListener('keydown', (event) => {
         navToggle.focus();
     }
 });
+
+// Un toque fuera del menú lo cierra
+document.addEventListener('pointerdown', (event) => {
+    if (navMenu.classList.contains('open') && !event.target.closest('.navbar')) setMenu(false);
+});

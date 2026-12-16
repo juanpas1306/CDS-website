@@ -1,24 +1,29 @@
-const heroVideo = document.querySelector('.hero-shield video');
-const heroToggle = document.querySelector('.hero-video-toggle');
+const heroVideo = document.getElementById('hero-video');
+const heroToggle = document.getElementById('hero-video-toggle');
 
-// Respeta a quien prefiere menos movimiento
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    heroVideo.removeAttribute('autoplay');
-    heroVideo.pause();
+// El video (1 MB) solo se descarga en pantallas grandes,
+// sin ahorro de datos y si la persona acepta movimiento.
+const wantsVideo = window.matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)').matches
+    && !navigator.connection?.saveData;
+
+if (wantsVideo) {
+    const syncToggle = () => {
+        heroToggle.classList.toggle('paused', heroVideo.paused);
+        heroToggle.setAttribute('aria-label', heroVideo.paused ? 'Reproducir video' : 'Pausar video');
+    };
+
+    heroVideo.addEventListener('play', syncToggle);
+    heroVideo.addEventListener('pause', syncToggle);
+    heroVideo.addEventListener('playing', () => { heroToggle.hidden = false; }, { once: true });
+
+    heroToggle.addEventListener('click', () => {
+        if (heroVideo.paused) heroVideo.play();
+        else heroVideo.pause();
+    });
+
+    // Primero carga la página; después, el video
+    window.addEventListener('load', () => {
+        heroVideo.src = heroVideo.dataset.src;
+        heroVideo.play().catch(() => { heroToggle.hidden = false; syncToggle(); });
+    });
 }
-
-function updateToggle() {
-    heroToggle.textContent = heroVideo.paused ? 'Reproducir video' : 'Pausar video';
-}
-
-heroToggle.addEventListener('click', () => {
-    if (heroVideo.paused) {
-        heroVideo.play();
-    } else {
-        heroVideo.pause();
-    }
-});
-
-heroVideo.addEventListener('play', updateToggle);
-heroVideo.addEventListener('pause', updateToggle);
-updateToggle();

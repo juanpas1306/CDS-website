@@ -1,3 +1,17 @@
+@font-face {
+    font-family: 'Red Hat Display';
+    font-weight: 500 700;
+    font-display: swap;
+    src: url('/fonts/red-hat-display.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Red Hat Text';
+    font-weight: 400 600;
+    font-display: swap;
+    src: url('/fonts/red-hat-text.woff2') format('woff2');
+}
+
 body {
     font-family: var(--font-text);
     font-size: 1.0625rem;
