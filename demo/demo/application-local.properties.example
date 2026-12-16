@@ -1,0 +1,3 @@
+# Copia este archivo como application-local.properties (Git lo ignora)
+# y escribe la contraseña de aplicación de Gmail.
+spring.mail.password=
