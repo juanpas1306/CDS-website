@@ -1,81 +1,91 @@
-<section id="servicios" class="services-section" th:fragment="services">
-    <div class="services-container">
+<section id="servicios" class="section services" th:fragment="services">
+    <div class="container">
 
-        <div class="services-left">
-
-    <span class="section-label">¿QUÉ HACEMOS?</span>
-
-    <h2>Servicios</h2>
-
-    <p>
-        Acompañamos a personas, familias y empresas en la identificación,
-        evaluación y gestión de riesgos, ofreciendo soluciones de seguros
-        adaptadas a cada necesidad.
-    </p>
-
-</div>
-
-        <div class="services-list">
-            <button class="service-item active"
-                    data-title="Seguro empresarial"
-                    data-description="Protegemos la operación de tu empresa frente a riesgos patrimoniales, responsabilidad civil, cumplimiento, daños materiales y continuidad del negocio."
-                    data-image="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&auto=format&fit=crop&q=80">
-                <span>01</span>
-                <strong>Seguro empresarial</strong>
-            </button>
-
-            <button class="service-item"
-                    data-title="Seguro de vida"
-                    data-description="Diseñamos coberturas que protegen la estabilidad económica de tu familia ante eventos inesperados."
-                    data-image="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&auto=format&fit=crop&q=80">
-                <span>02</span>
-                <strong>Seguro de vida</strong>
-            </button>
-
-            <button class="service-item"
-                    data-title="Seguro de salud"
-                    data-description="Comparamos alternativas de medicina prepagada, pólizas de salud y planes complementarios según tus necesidades."
-                    data-image="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&auto=format&fit=crop&q=80">
-                <span>03</span>
-                <strong>Seguro de salud</strong>
-            </button>
-
-            <button class="service-item"
-                    data-title="Seguro de vehículo"
-                    data-description="Te ayudamos a elegir coberturas para daños, hurto, responsabilidad civil, asistencia y protección integral de tu vehículo."
-                    data-image="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&auto=format&fit=crop&q=80">
-                <span>04</span>
-                <strong>Seguro de vehículo</strong>
-            </button>
-
-            <button class="service-item"
-                    data-title="Seguro de hogar"
-                    data-description="Protegemos tu vivienda, contenidos, responsabilidad familiar y eventos que puedan afectar tu patrimonio."
-                    data-image="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&auto=format&fit=crop&q=80">
-                <span>05</span>
-                <strong>Seguro de hogar</strong>
-            </button>
-
-            <button class="service-item"
-                    data-title="Acompañamiento en siniestros"
-                    data-description="Te acompañamos en reclamaciones, documentación, seguimiento con aseguradoras y cierre del proceso."
-                    data-image="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&auto=format&fit=crop&q=80">
-                <span>06</span>
-                <strong>Siniestros y reclamos</strong>
-            </button>
+        <div class="section-header">
+            <h2>¿Qué quieres proteger?</h2>
+            <p>
+                Identificamos, evaluamos y gestionamos tus riesgos, y buscamos la póliza
+                que se adapta a lo que necesitas.
+            </p>
         </div>
 
-        <div class="services-preview">
-            <img id="serviceImage" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&auto=format&fit=crop&q=80" alt="Servicio CDS">
-            <div class="services-preview-overlay"></div>
+        <div class="services-layout">
+            <div class="services-list">
+                <div class="service-item active" data-image="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&auto=format&fit=crop&q=80">
+                    <h3>
+                        <button type="button" aria-expanded="true" aria-controls="servicio-1">Seguro empresarial</button>
+                    </h3>
+                    <div class="service-panel" id="servicio-1">
+                        <div>
+                            <p>Protegemos la operación de tu empresa frente a riesgos patrimoniales, responsabilidad civil, cumplimiento, daños materiales y continuidad del negocio.</p>
+                            <a th:href="@{/cotizacion(tipo='Seguro empresarial')}">Cotizar seguro empresarial</a>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="services-preview-content">
-                <span id="serviceNumber">01</span>
-                <h3 id="serviceTitle">Seguro empresarial</h3>
-                <p id="serviceDescription">
-                    Protegemos la operación de tu empresa frente a riesgos patrimoniales,
-                    responsabilidad civil, cumplimiento, daños materiales y continuidad del negocio.
-                </p>
+                <div class="service-item" data-image="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&auto=format&fit=crop&q=80">
+                    <h3>
+                        <button type="button" aria-expanded="false" aria-controls="servicio-2">Seguro de vida</button>
+                    </h3>
+                    <div class="service-panel" id="servicio-2">
+                        <div>
+                            <p>Diseñamos coberturas que protegen la estabilidad económica de tu familia ante eventos inesperados.</p>
+                            <a th:href="@{/cotizacion(tipo='Seguro de vida')}">Cotizar seguro de vida</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-item" data-image="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&auto=format&fit=crop&q=80">
+                    <h3>
+                        <button type="button" aria-expanded="false" aria-controls="servicio-3">Seguro de salud</button>
+                    </h3>
+                    <div class="service-panel" id="servicio-3">
+                        <div>
+                            <p>Comparamos alternativas de medicina prepagada, pólizas de salud y planes complementarios según tus necesidades.</p>
+                            <a th:href="@{/cotizacion(tipo='Seguro de salud')}">Cotizar seguro de salud</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-item" data-image="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&auto=format&fit=crop&q=80">
+                    <h3>
+                        <button type="button" aria-expanded="false" aria-controls="servicio-4">Seguro de vehículo</button>
+                    </h3>
+                    <div class="service-panel" id="servicio-4">
+                        <div>
+                            <p>Te ayudamos a elegir coberturas para daños, hurto, responsabilidad civil, asistencia y protección integral de tu vehículo.</p>
+                            <a th:href="@{/cotizacion(tipo='Seguro de vehículo')}">Cotizar seguro de vehículo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-item" data-image="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&auto=format&fit=crop&q=80">
+                    <h3>
+                        <button type="button" aria-expanded="false" aria-controls="servicio-5">Seguro de hogar</button>
+                    </h3>
+                    <div class="service-panel" id="servicio-5">
+                        <div>
+                            <p>Protegemos tu vivienda, contenidos, responsabilidad familiar y eventos que puedan afectar tu patrimonio.</p>
+                            <a th:href="@{/cotizacion(tipo='Seguro de hogar')}">Cotizar seguro de hogar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-item" data-image="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&auto=format&fit=crop&q=80">
+                    <h3>
+                        <button type="button" aria-expanded="false" aria-controls="servicio-6">Siniestros y reclamos</button>
+                    </h3>
+                    <div class="service-panel" id="servicio-6">
+                        <div>
+                            <p>Te acompañamos en reclamaciones, documentación, seguimiento con aseguradoras y cierre del proceso.</p>
+                            <a th:href="@{/cotizacion(tipo='Siniestros y reclamos')}">Pedir acompañamiento</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="services-image">
+                <img id="serviceImage" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200&auto=format&fit=crop&q=80" alt="">
             </div>
         </div>
 

@@ -1,13 +1,19 @@
 <header class="navbar" th:fragment="navbar">
-    <div class="nav-container">
-        <img src="/img/logo-cds.png" alt="CDS Consultores de Seguros" class="logo"
-             onerror="this.src='https://placehold.co/148x52?text=CDS+Logo'">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-        <nav class="nav-menu">
-            <a href="/#hero">Inicio</a>
-            <a href="/#servicios">▣ Servicios</a>
-            <a href="/soporte">♧ Soporte</a>
-            <a href="/cotizacion" class="nav-cta">▤ Cotiza Acá</a>
+    <div class="container nav-container">
+        <a href="/" class="nav-brand">
+            <img src="/img/logo-cds.png" alt="CDS Consultores de Seguros, inicio" width="275" height="185">
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menú</button>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Principal">
+            <a href="/#servicios">Servicios</a>
+            <a href="/#about">Quiénes somos</a>
+            <a href="/#clientes">Clientes</a>
+            <a href="/soporte">Soporte</a>
+            <a href="/cotizacion" class="btn btn-accent">Solicitar cotización</a>
         </nav>
     </div>
 </header>

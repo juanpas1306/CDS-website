@@ -1,14 +1,16 @@
-@import url('./base/variables.css');
+@import url('./base/variable.css');
 @import url('./base/reset.css');
 @import url('./base/typography.css');
+@import url('./base/components.css');
 
 @import url('./sections/navbar.css');
 @import url('./sections/hero.css');
+@import url('./sections/services.css');
 @import url('./sections/about.css');
 @import url('./sections/clients.css');
-@import url('./sections/services.css');
 @import url('./sections/allies.css');
 @import url('./sections/testimonials.css');
+@import url('./sections/cta.css');
 @import url('./sections/footer.css');
 @import url('./sections/quote.css');
 @import url('./sections/support.css');

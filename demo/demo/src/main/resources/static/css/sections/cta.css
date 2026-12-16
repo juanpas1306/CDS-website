@@ -1,0 +1,31 @@
+.cta {
+    padding-block: clamp(56px, 7vw, 88px);
+    background: var(--navy);
+    color: var(--white);
+}
+
+.cta-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.cta p {
+    margin-top: 12px;
+    color: var(--on-navy);
+}
+
+.cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+@media (max-width: 520px) {
+    .cta-actions,
+    .cta-actions .btn {
+        width: 100%;
+    }
+}
