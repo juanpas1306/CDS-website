@@ -55,6 +55,18 @@
     }
 }
 
+/* Enlaces cómodos para el dedo */
+@media (pointer: coarse) {
+    .footer li a {
+        display: inline-block;
+        padding-block: 9px;
+    }
+
+    .footer li + li {
+        margin-top: 0;
+    }
+}
+
 @media (max-width: 520px) {
     .footer-container {
         grid-template-columns: 1fr;

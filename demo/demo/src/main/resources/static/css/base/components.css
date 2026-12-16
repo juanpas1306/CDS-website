@@ -26,7 +26,11 @@
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color .2s ease, border-color .2s ease;
+    transition: background-color .2s ease, border-color .2s ease, transform .16s var(--ease-out);
+}
+
+.btn:active {
+    transform: scale(.97);
 }
 
 .btn-accent {
@@ -34,17 +38,9 @@
     color: var(--navy-deep);
 }
 
-.btn-accent:hover {
-    background: var(--aqua-light);
-}
-
 .btn-primary {
     background: var(--navy);
     color: var(--white);
-}
-
-.btn-primary:hover {
-    background: var(--navy-deep);
 }
 
 .btn-outline-light {
@@ -52,9 +48,19 @@
     color: var(--white);
 }
 
-.btn-outline-light:hover {
-    border-color: var(--white);
-    background: rgba(255, 255, 255, .08);
+@media (hover: hover) and (pointer: fine) {
+    .btn-accent:hover {
+        background: var(--aqua-light);
+    }
+
+    .btn-primary:hover {
+        background: var(--navy-deep);
+    }
+
+    .btn-outline-light:hover {
+        border-color: var(--white);
+        background: rgba(255, 255, 255, .08);
+    }
 }
 
 :focus-visible {

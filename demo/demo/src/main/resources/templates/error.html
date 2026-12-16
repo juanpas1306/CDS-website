@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${status == 404 ? 'Página no encontrada | CDS Consultores de Seguros' : 'Algo falló | CDS Consultores de Seguros'}, 'CDS Consultores de Seguros')}"></head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main id="contenido" class="support-page">
+    <div class="container support-intro">
+        <h1 th:text="${status == 404} ? 'No encontramos esa página' : 'Algo falló de nuestro lado'">No encontramos esa página</h1>
+        <p th:text="${status == 404} ? 'Puede que el enlace haya cambiado. Vuelve al inicio o escríbenos y te orientamos.' : 'Inténtalo de nuevo en unos minutos. Si es urgente, llámanos al 313 291 9786.'"></p>
+        <div class="error-actions">
+            <a href="/" class="btn btn-primary">Volver al inicio</a>
+            <a href="/soporte">Ir a soporte</a>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script th:src="@{/js/navbar.js}"></script>
+</body>
+</html>

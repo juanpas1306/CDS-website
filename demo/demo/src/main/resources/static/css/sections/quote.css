@@ -95,8 +95,54 @@
     outline-offset: 0;
 }
 
+.form-group select {
+    padding-right: 44px;
+    appearance: none;
+    background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2314213d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center / 14px;
+}
+
+.form-group textarea::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+}
+
+.form-group [aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+.field-error {
+    margin-top: 6px;
+    color: var(--danger);
+    font-size: .95rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.form-alert {
+    margin-bottom: 20px;
+    padding: 20px 24px;
+    border-radius: 6px;
+    background: #fdecea;
+    color: #7a1a14;
+}
+
+.form-alert a {
+    color: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 .quote-form .btn {
     width: 100%;
+}
+
+.quote-form .btn:disabled {
+    opacity: .7;
+    cursor: progress;
 }
 
 .quote-form small {

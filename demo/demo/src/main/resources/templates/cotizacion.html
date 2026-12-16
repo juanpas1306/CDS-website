@@ -28,37 +28,49 @@
                 <p>Recibimos tu información. Un asesor de CDS se pondrá en contacto contigo lo antes posible.</p>
             </div>
 
-            <form class="quote-form" method="post" th:action="@{/cotizacion}">
+            <div th:if="${envioFallido}" class="form-alert" role="alert">
+                <strong>No pudimos enviar tu solicitud</strong>
+                <p>Tus datos siguen en el formulario. Inténtalo de nuevo o llámanos al <a href="tel:+573132919786">313 291 9786</a>.</p>
+            </div>
+
+            <form class="quote-form" method="post" th:action="@{/cotizacion}" th:object="${cotizacion}">
                 <div class="form-row">
                     <div class="form-group">
                         <label for="nombre">Nombre completo</label>
-                        <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+                        <input type="text" id="nombre" th:field="*{nombre}" autocomplete="name" maxlength="120" required
+                               aria-describedby="nombre-error" th:attr="aria-invalid=${#fields.hasErrors('nombre')} ? 'true'">
+                        <p class="field-error" id="nombre-error"><span th:errors="*{nombre}"></span></p>
                     </div>
 
                     <div class="form-group">
                         <label for="telefono">Teléfono</label>
-                        <input type="tel" id="telefono" name="telefono" autocomplete="tel" required>
+                        <input type="tel" id="telefono" th:field="*{telefono}" autocomplete="tel" maxlength="30" required
+                               aria-describedby="telefono-error" th:attr="aria-invalid=${#fields.hasErrors('telefono')} ? 'true'">
+                        <p class="field-error" id="telefono-error"><span th:errors="*{telefono}"></span></p>
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label for="correo">Correo electrónico</label>
-                    <input type="email" id="correo" name="correo" autocomplete="email" required>
+                    <input type="email" id="correo" th:field="*{correo}" autocomplete="email" maxlength="160" required
+                           aria-describedby="correo-error" th:attr="aria-invalid=${#fields.hasErrors('correo')} ? 'true'">
+                    <p class="field-error" id="correo-error"><span th:errors="*{correo}"></span></p>
                 </div>
 
                 <div class="form-group">
                     <label for="tipoSeguro">Tipo de seguro</label>
-                    <select id="tipoSeguro" name="tipoSeguro" required>
+                    <select id="tipoSeguro" th:field="*{tipoSeguro}" required
+                            aria-describedby="tipoSeguro-error" th:attr="aria-invalid=${#fields.hasErrors('tipoSeguro')} ? 'true'">
                         <option value="">Selecciona una opción</option>
                         <option th:each="tipo : ${ {'Seguro empresarial', 'Seguro de vida', 'Seguro de salud', 'Seguro de vehículo', 'Seguro de hogar', 'Siniestros y reclamos'} }"
-                                th:value="${tipo}" th:text="${tipo}"
-                                th:selected="${param.tipo != null and param.tipo[0] == tipo}"></option>
+                                th:value="${tipo}" th:text="${tipo}"></option>
                     </select>
+                    <p class="field-error" id="tipoSeguro-error"><span th:errors="*{tipoSeguro}"></span></p>
                 </div>
 
                 <div class="form-group">
                     <label for="mensaje">Mensaje (opcional)</label>
-                    <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos qué necesitas asegurar"></textarea>
+                    <textarea id="mensaje" th:field="*{mensaje}" rows="5" maxlength="3000" placeholder="Cuéntanos qué necesitas asegurar"></textarea>
                 </div>
 
                 <button type="submit" class="btn btn-primary">Enviar solicitud</button>
@@ -73,5 +85,6 @@
 <div th:replace="~{fragments/footer :: footer}"></div>
 
 <script th:src="@{/js/navbar.js}"></script>
+<script th:src="@{/js/quote.js}"></script>
 </body>
 </html>

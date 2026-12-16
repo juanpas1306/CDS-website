@@ -9,7 +9,7 @@
     grid-template-columns: 1.15fr 1fr;
     align-items: center;
     gap: clamp(40px, 6vw, 96px);
-    min-height: min(760px, 100vh - var(--header-height));
+    min-height: min(760px, 100svh - var(--header-height));
     padding-block: 40px 72px;
 }
 
@@ -27,11 +27,51 @@
     margin-top: 36px;
 }
 
-.hero-shield {
+.hero-media {
     position: relative;
     justify-self: center;
     width: min(100%, 470px);
+}
+
+.hero-shield {
+    position: relative;
     aspect-ratio: 100 / 118;
+}
+
+.hero-video-toggle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    cursor: pointer;
+    transition: border-color .2s ease, transform .16s var(--ease-out);
+}
+
+.hero-video-toggle[hidden],
+.hero-video-toggle .icon-play,
+.hero-video-toggle.paused .icon-pause {
+    display: none;
+}
+
+.hero-video-toggle.paused .icon-play {
+    display: block;
+}
+
+.hero-video-toggle:active {
+    transform: scale(.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hero-video-toggle:hover {
+        border-color: var(--white);
+    }
 }
 
 .hero-shield-defs {
@@ -73,7 +113,7 @@
         padding-block: 48px 80px;
     }
 
-    .hero-shield {
+    .hero-media {
         width: min(78%, 360px);
     }
 }

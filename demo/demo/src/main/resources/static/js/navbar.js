@@ -22,10 +22,7 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
-// Respeta a quien prefiere menos movimiento
-if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('video').forEach((video) => {
-        video.removeAttribute('autoplay');
-        video.pause();
-    });
-}
+// Un toque fuera del menú lo cierra
+document.addEventListener('pointerdown', (event) => {
+    if (navMenu.classList.contains('open') && !event.target.closest('.navbar')) setMenu(false);
+});
