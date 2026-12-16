@@ -1,33 +1,23 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>CDS Consultores de Seguros | Protección real</title>
-    
-    <!-- Fuentes premium -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
-    <!-- Estilos principales -->
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-    <link rel="stylesheet" th:href="@{/css/sections/hero.css}">
-</head>
+<head th:replace="~{fragments/head :: head('CDS Consultores de Seguros', 'Asesoría en seguros, fianzas y administración de riesgos para empresas, personas y familias en Colombia.')}"></head>
 <body>
 
 <div th:replace="~{fragments/navbar :: navbar}"></div>
-<div th:replace="~{fragments/hero :: hero}"></div>
-<div th:replace="~{fragments/about :: about}"></div>
-<div th:replace="~{fragments/clients :: clients}"></div>
-<div th:replace="~{fragments/allies :: allies}"></div>
-<div th:replace="~{fragments/testimonials :: testimonials}"></div>
-<div th:replace="~{fragments/services :: services}"></div>
-<script src="/js/services.js"></script>
+
+<main id="contenido">
+    <div th:replace="~{fragments/hero :: hero}"></div>
+    <div th:replace="~{fragments/services :: services}"></div>
+    <div th:replace="~{fragments/about :: about}"></div>
+    <div th:replace="~{fragments/clients :: clients}"></div>
+    <div th:replace="~{fragments/allies :: allies}"></div>
+    <div th:replace="~{fragments/testimonials :: testimonials}"></div>
+    <div th:replace="~{fragments/cta :: cta}"></div>
+</main>
+
 <div th:replace="~{fragments/footer :: footer}"></div>
 
-<script src="/js/navbar.js"></script>
-
+<script th:src="@{/js/navbar.js}"></script>
+<script th:src="@{/js/services.js}"></script>
 </body>
 </html>

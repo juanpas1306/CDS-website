@@ -1,83 +1,77 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Cotización | CDS Seguros</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Solicitar cotización | CDS Consultores de Seguros', 'Solicita una cotización de seguros. Un asesor de CDS te contactará en menos de 24 horas.')}"></head>
 <body>
 
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 
-<main class="quote-page">
+<main id="contenido" class="quote-page">
+    <div class="container quote-layout">
 
-    <a href="/" class="back-link">← Volver al inicio</a>
+        <div class="quote-intro">
+            <h1>Cuéntanos qué deseas proteger</h1>
+            <p>Te contactaremos en menos de 24 horas con una propuesta a tu medida.</p>
 
-    <section class="quote-header">
-        <span>SOLICITA TU COTIZACIÓN</span>
-        <h1>Cuéntanos qué deseas proteger</h1>
-        <p>Te contactaremos en menos de 24 horas con una propuesta a tu medida.</p>
-        <div th:if="${param.success}" class="success-message">
-    <div class="success-icon">✓</div>
-    <div>
-        <strong>Solicitud enviada correctamente</strong>
-        <p>
-            Hemos recibido tu información. Un asesor de CDS se pondrá
-            en contacto contigo lo antes posible.
-        </p>
+            <h2>Qué pasa después</h2>
+            <ol class="steps">
+                <li>Un asesor revisa tu solicitud y te contacta.</li>
+                <li>Comparamos opciones entre nuestras aseguradoras aliadas.</li>
+                <li>Te explicamos coberturas, condiciones y costos para que decidas.</li>
+            </ol>
+
+            <p class="quote-phone">¿Prefieres hablar? Llámanos al <a href="tel:+573132919786">313 291 9786</a>.</p>
+        </div>
+
+        <div>
+            <div th:if="${param.success}" class="success-message" role="status">
+                <strong>Solicitud enviada</strong>
+                <p>Recibimos tu información. Un asesor de CDS se pondrá en contacto contigo lo antes posible.</p>
+            </div>
+
+            <form class="quote-form" method="post" th:action="@{/cotizacion}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" autocomplete="tel" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipoSeguro">Tipo de seguro</label>
+                    <select id="tipoSeguro" name="tipoSeguro" required>
+                        <option value="">Selecciona una opción</option>
+                        <option th:each="tipo : ${ {'Seguro empresarial', 'Seguro de vida', 'Seguro de salud', 'Seguro de vehículo', 'Seguro de hogar', 'Siniestros y reclamos'} }"
+                                th:value="${tipo}" th:text="${tipo}"
+                                th:selected="${param.tipo != null and param.tipo[0] == tipo}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje">Mensaje (opcional)</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos qué necesitas asegurar"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+
+                <small>Al enviar aceptas que un asesor de CDS te contacte para ofrecerte una cotización.</small>
+            </form>
+        </div>
+
     </div>
-</div>
-    </section>
-
-    <form class="quote-form" method="post" th:action="@{/cotizacion}"> 
-
-        <div class="form-row">
-            <div class="form-group">
-                <label>Nombre completo</label>
-                <input type="text" name="nombre">
-            </div>
-
-            <div class="form-group">
-                <label>Teléfono</label>
-                <input type="text" name="telefono">
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>Correo electrónico</label>
-            <input type="email" name="correo">
-        </div>
-
-        <div class="form-group">
-            <label>Tipo de seguro</label>
-            <select name="tipoSeguro">
-                <option>Selecciona una opción</option>
-                <option>Seguro empresarial</option>
-                <option>Seguro de vida</option>
-                <option>Seguro de salud</option>
-                <option>Seguro de vehículo</option>
-                <option>Seguro de hogar</option>
-                <option>Siniestros y reclamos</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label>Mensaje (opcional)</label>
-            <textarea placeholder="Cuéntanos qué necesitas asegurar..." name="mensaje"></textarea>
-        </div>
-
-        <button type="submit">Enviar solicitud</button>
-
-        <small>
-            Al enviar aceptas que un asesor de CDS te contacte para ofrecerte una cotización.
-        </small>
-
-    </form>
-
 </main>
 
 <div th:replace="~{fragments/footer :: footer}"></div>
 
-<script src="/js/navbar.js"></script>
+<script th:src="@{/js/navbar.js}"></script>
 </body>
 </html>

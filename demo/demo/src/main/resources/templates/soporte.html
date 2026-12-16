@@ -1,69 +1,55 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Soporte | CDS Seguros</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Soporte | CDS Consultores de Seguros', 'Canales de soporte de CDS: siniestros y reclamos, servicio al cliente y cotizaciones.')}"></head>
 <body>
 
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 
-<main class="support-page">
+<main id="contenido" class="support-page">
+    <div class="container">
 
-    <section class="support-hero">
-        <span>ESTAMOS PARA AYUDARTE</span>
-        <h1>Canal de <strong>Soporte</strong></h1>
-        <p>
-            Selecciona el área que necesites y escríbenos. Cada correo está destinado
-            a agilizar tu trámite y conectarte con el especialista indicado.
-        </p>
-    </section>
+        <div class="support-intro">
+            <h1>¿En qué te ayudamos?</h1>
+            <p>Escribe al área que necesitas y tu mensaje llegará directo al especialista indicado.</p>
+        </div>
 
-    <section class="support-cards">
+        <div class="support-layout">
+            <article class="support-claims">
+                <h2>Siniestros y reclamos</h2>
+                <p>
+                    Reporta un accidente, enfermedad o daño. Te acompañamos durante el
+                    proceso con la aseguradora.
+                </p>
+                <a href="mailto:siniestros@cdsconsultores.com" class="btn btn-accent">Reportar un siniestro</a>
+                <p>siniestros@cdsconsultores.com</p>
+            </article>
 
-        <article class="support-card">
-            <div class="support-icon">▤</div>
-            <h3>Cotizaciones</h3>
-            <p>
-                Solicita presupuestos personalizados para seguros de vida, salud, auto,
-                hogar o empresariales.
-            </p>
-            <a href="mailto:cotizaciones@cdsconsultores.com">
-                cotizaciones@cdsconsultores.com
-            </a>
-        </article>
+            <div class="support-others">
+                <article>
+                    <h2>Servicio al cliente</h2>
+                    <p>
+                        Consultas generales, dudas sobre tu póliza, cambio de beneficiarios
+                        o actualización de datos.
+                    </p>
+                    <a href="mailto:servicio@cdsconsultores.com">servicio@cdsconsultores.com</a>
+                </article>
 
-        <article class="support-card featured">
-            <div class="support-icon">♢</div>
-            <h3>Siniestros y reclamos</h3>
-            <p>
-                Reporta un accidente, enfermedad o daño. Te acompañamos durante el
-                proceso con la aseguradora.
-            </p>
-            <a href="mailto:siniestros@cdsconsultores.com">
-                siniestros@cdsconsultores.com
-            </a>
-        </article>
+                <article>
+                    <h2>Cotizaciones</h2>
+                    <p>
+                        Solicita presupuestos personalizados para seguros de vida, salud, auto,
+                        hogar o empresariales.
+                    </p>
+                    <a href="mailto:cotizaciones@cdsconsultores.com">cotizaciones@cdsconsultores.com</a>
+                </article>
+            </div>
+        </div>
 
-        <article class="support-card">
-            <div class="support-icon">☏</div>
-            <h3>Servicio al cliente</h3>
-            <p>
-                Consultas generales, dudas sobre tu póliza, cambio de beneficiarios
-                o actualización de datos.
-            </p>
-            <a href="mailto:servicio@cdsconsultores.com">
-                servicio@cdsconsultores.com
-            </a>
-        </article>
-
-    </section>
-
+    </div>
 </main>
 
 <div th:replace="~{fragments/footer :: footer}"></div>
 
-<script src="/js/navbar.js"></script>
+<script th:src="@{/js/navbar.js}"></script>
 </body>
 </html>
