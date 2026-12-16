@@ -16,29 +16,36 @@
             </div>
         </div>
 
-        <!-- El escudo del logo enmarca el video -->
-        <div class="hero-shield" aria-hidden="true">
-            <svg width="0" height="0" class="hero-shield-defs">
-                <clipPath id="shield-clip" clipPathUnits="objectBoundingBox">
-                    <path d="M.5 0C.4 .075 .22 .125 0 .135V.52C0 .76 .2 .91 .5 1C.8 .91 1 .76 1 .52V.135C.78 .125 .6 .075 .5 0Z"/>
-                </clipPath>
-            </svg>
+        <div class="hero-media">
+            <!-- El escudo del logo enmarca el video -->
+            <div class="hero-shield" aria-hidden="true">
+                <svg width="0" height="0" class="hero-shield-defs">
+                    <clipPath id="shield-clip" clipPathUnits="objectBoundingBox">
+                        <path d="M.5 0C.4 .075 .22 .125 0 .135V.52C0 .76 .2 .91 .5 1C.8 .91 1 .76 1 .52V.135C.78 .125 .6 .075 .5 0Z"/>
+                    </clipPath>
+                </svg>
 
-            <video autoplay muted loop playsinline>
-                <source src="/videos/consultoria-cds.mp4" type="video/mp4">
-            </video>
+                <!-- hero.js carga el video; en móvil y con movimiento reducido queda la imagen -->
+                <video id="hero-video" muted loop playsinline preload="none" tabindex="-1"
+                       poster="/img/hero-poster.jpg" data-src="/videos/consultoria-cds.mp4"></video>
 
-            <svg class="hero-shield-outline" viewBox="0 0 100 118" fill="none">
-                <defs>
-                    <linearGradient id="shield-stroke" x1="100" y1="0" x2="0" y2="118" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#7fe3cf"/>
-                        <stop offset=".5" stop-color="#4fa9ee"/>
-                        <stop offset="1" stop-color="#2f6fd6"/>
-                    </linearGradient>
-                </defs>
-                <path pathLength="1" stroke="url(#shield-stroke)" stroke-width="2.4" stroke-linejoin="round"
-                      d="M50 0C40 8.85 22 14.75 0 15.93V61.36C0 89.68 20 107.38 50 118C80 107.38 100 89.68 100 61.36V15.93C78 14.75 60 8.85 50 0Z"/>
-            </svg>
+                <svg class="hero-shield-outline" viewBox="0 0 100 118" fill="none">
+                    <defs>
+                        <linearGradient id="shield-stroke" x1="100" y1="0" x2="0" y2="118" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#7fe3cf"/>
+                            <stop offset=".5" stop-color="#4fa9ee"/>
+                            <stop offset="1" stop-color="#2f6fd6"/>
+                        </linearGradient>
+                    </defs>
+                    <path pathLength="1" stroke="url(#shield-stroke)" stroke-width="2.4" stroke-linejoin="round"
+                          d="M50 0C40 8.85 22 14.75 0 15.93V61.36C0 89.68 20 107.38 50 118C80 107.38 100 89.68 100 61.36V15.93C78 14.75 60 8.85 50 0Z"/>
+                </svg>
+            </div>
+
+            <button class="hero-video-toggle" id="hero-video-toggle" type="button" aria-label="Pausar video" hidden>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </button>
         </div>
 
     </div>

@@ -33,6 +33,11 @@
     object-fit: contain;
 }
 
+/* Estos PNG traen mucho margen: se igualan a ojo con los demás */
+.allies-grid .logo-compact img {
+    transform: scale(1.4);
+}
+
 @media (max-width: 860px) {
     .allies-grid {
         grid-template-columns: 1fr 1fr;

@@ -16,6 +16,9 @@
     --font-display: 'Red Hat Display', system-ui, sans-serif;
     --font-text: 'Red Hat Text', system-ui, sans-serif;
 
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --danger: #b3261e;
+
     --header-height: 84px;
     --section-space: clamp(72px, 9vw, 128px);
 }
